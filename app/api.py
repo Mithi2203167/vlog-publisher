@@ -54,6 +54,26 @@ def create_app(config=None):
     def register_page():
         return app.send_static_file("register.html")
 
+    @app.get("/post/<int:post_id>")
+    def post_page(post_id):
+        return app.send_static_file("post.html")
+
+    @app.get("/editor")
+    def editor_page():
+        return app.send_static_file("editor.html")
+
+    @app.get("/my-posts")
+    def my_posts_page():
+        return app.send_static_file("my-posts.html")
+
+    @app.get("/writers")
+    def writers_page():
+        return app.send_static_file("authors.html")
+
+    @app.get("/subscribe")
+    def subscribe_page():
+        return app.send_static_file("subscribe.html")
+
     # ---- Authors ----
     @app.post("/authors")
     def register_author():

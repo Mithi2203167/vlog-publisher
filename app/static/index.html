@@ -4,21 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vlog and Article Publisher</title>
-<style>
-  body { font-family: Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #1f2933; }
-  h1 { font-size: 22px; }
-  section { border: 1px solid #cbd2d9; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
-  h2 { font-size: 16px; margin-top: 0; }
-  input, select, textarea { display: block; width: 100%; box-sizing: border-box; margin: 4px 0 8px; padding: 6px; }
-  button { background: #1f4e78; color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
-  .status { color: #52606d; font-size: 13px; min-height: 18px; }
-  .item { border-top: 1px solid #e4e7eb; padding: 8px 0; }
-  .comment-list div { font-size: 13px; padding: 2px 0; }
-  .content { white-space: pre-wrap; }
-</style>
+<link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
 <h1>Vlog and Article Publisher</h1>
+<p class="lead">Write articles and vlogs, get them reviewed, and read what others published.</p>
 
 <section>
   <div class="status"><span id="who"></span> <a id="register-link" href="/register">Register here</a></div>
@@ -48,6 +40,7 @@
   <div id="published-list"></div>
 </section>
 
+</main>
 <script>
 let authorId = null;
 let authorName = null;
@@ -144,6 +137,11 @@ async function refresh() {
   for (const post of published) {
     const item = makeItem(post);
     item.classList.add("post-item");
+    const readLink = document.createElement("a");
+    readLink.className = "read-link";
+    readLink.href = "/post/" + post.id;
+    readLink.textContent = "Open post page";
+    item.append(" ", readLink);
     addContent(item, post);
     const name = document.createElement("input");
     name.className = "comment-name";

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My posts - Vlog and Article Publisher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
+<h1>My posts</h1>
+<p id="my-who" class="lead"></p>
+<section>
+  <div id="my-list"></div>
+  <div id="my-status" class="status"></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+const author = currentAuthor();
+
+async function refresh() {
+  const list = document.getElementById("my-list");
+  list.replaceChildren();
+  const posts = (await api("GET", "/posts")).filter((post) => post.author_id === author.id);
+  if (!posts.length) list.append(element("p", "meta", "You have not written anything yet. Go to the home page to write a post."));
+  for (const post of posts) {
+    const item = element("div", "item my-item");
+    item.append(element("b", "", post.title), " ", badge(post.status), element("div", "meta", post.kind));
+    if (post.status === "published") {
+      const link = element("a", "", "Open the post");
+      link.href = "/post/" + post.id;
+      item.append(link);
+    } else if (post.status === "rejected") {
+      item.append(element("div", "meta", "Editor's reason: " + post.reason));
+    } else if (post.status === "draft") {
+      const submit = element("button", "submit-btn", "Submit for review");
+      submit.onclick = async () => {
+        try { await api("POST", "/posts/" + post.id + "/submit"); await refresh(); }
+        catch (error) { setText("my-status", "Error: " + error.message); }
+      };
+      item.append(submit);
+    }
+    list.append(item);
+  }
+}
+
+if (author) {
+  setText("my-who", "Posts written by " + author.name + ".");
+  refresh().catch((error) => setText("my-status", "Error: " + error.message));
+} else {
+  setText("my-who", "You are not registered in this browser.");
+  setText("my-status", "Please register first, then your posts will appear here.");
+}
+</script>
+</body>
+</html>
