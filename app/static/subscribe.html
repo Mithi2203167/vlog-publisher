@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe - Vlog and Article Publisher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
+<h1>Get an email for every new post</h1>
+<p class="lead">Subscribers are emailed when a post is published. You can unsubscribe at any time.</p>
+<section>
+  <label for="sub-email">Email</label>
+  <input id="sub-email" placeholder="you@example.com">
+  <div class="row">
+    <button id="sub-btn">Subscribe</button>
+    <button id="unsub-btn" class="secondary">Unsubscribe</button>
+  </div>
+  <div id="sub-status" class="status"></div>
+</section>
+<section>
+  <h2>Subscribers so far</h2>
+  <div id="sub-count" class="stat">0</div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+async function showCount() {
+  setText("sub-count", String((await api("GET", "/subscriptions")).length));
+}
+
+function email() { return document.getElementById("sub-email").value; }
+
+document.getElementById("sub-btn").onclick = async () => {
+  try {
+    const result = await api("POST", "/subscriptions", { email: email() });
+    setText("sub-status", "Subscribed: " + result.email);
+    await showCount();
+  } catch (error) { setText("sub-status", "Error: " + error.message); }
+};
+
+document.getElementById("unsub-btn").onclick = async () => {
+  try {
+    await api("DELETE", "/subscriptions", { email: email() });
+    setText("sub-status", "Unsubscribed.");
+    await showCount();
+  } catch (error) { setText("sub-status", "Error: " + error.message); }
+};
+
+showCount();
+</script>
+</body>
+</html>

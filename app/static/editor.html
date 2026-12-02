@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor - Vlog and Article Publisher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
+<h1>Editor desk</h1>
+<p class="lead">Review submitted posts. A rejection needs a reason, so the author knows what to improve.</p>
+<section>
+  <h2>Waiting for review</h2>
+  <div id="pending-list"></div>
+  <div id="editor-status" class="status"></div>
+</section>
+<section>
+  <h2>Rejected posts</h2>
+  <div id="rejected-list"></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+async function refresh() {
+  const names = await authorNames();
+
+  const pendingList = document.getElementById("pending-list");
+  pendingList.replaceChildren();
+  const pending = await api("GET", "/posts?status=pending");
+  if (!pending.length) pendingList.append(element("p", "meta", "Nothing is waiting for review."));
+  for (const post of pending) {
+    const item = element("div", "item pending-item");
+    const link = element("a", "", post.title);
+    link.href = "/post/" + post.id;
+    item.append(link, element("div", "meta", "By " + (names[post.author_id] || "unknown") + " | " + post.kind));
+    item.append(postContent(post));
+    const reason = element("input", "reason-input");
+    reason.placeholder = "Reason (needed to reject)";
+    const approve = element("button", "approve-btn", "Approve");
+    const reject = element("button", "reject-btn danger", "Reject");
+    approve.onclick = async () => {
+      try { await api("POST", "/posts/" + post.id + "/approve"); setText("editor-status", "Approved: " + post.title); await refresh(); }
+      catch (error) { setText("editor-status", "Error: " + error.message); }
+    };
+    reject.onclick = async () => {
+      try { await api("POST", "/posts/" + post.id + "/reject", { reason: reason.value }); setText("editor-status", "Rejected: " + post.title); await refresh(); }
+      catch (error) { setText("editor-status", "Error: " + error.message); }
+    };
+    const row = element("div", "row");
+    row.append(reason, approve, reject);
+    item.append(row);
+    pendingList.append(item);
+  }
+
+  const rejectedList = document.getElementById("rejected-list");
+  rejectedList.replaceChildren();
+  const rejected = await api("GET", "/posts?status=rejected");
+  if (!rejected.length) rejectedList.append(element("p", "meta", "No rejected posts."));
+  for (const post of rejected) {
+    const item = element("div", "item");
+    item.append(element("b", "", post.title), " ", badge("rejected"), element("div", "meta", "Reason: " + post.reason));
+    rejectedList.append(item);
+  }
+}
+
+refresh().catch((error) => setText("editor-status", "Error: " + error.message));
+</script>
+</body>
+</html>

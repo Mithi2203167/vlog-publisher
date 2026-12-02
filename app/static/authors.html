@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authors - Vlog and Article Publisher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
+<h1>Authors</h1>
+<p class="lead">People who write for the publisher, with the number of posts they have published.</p>
+<section>
+  <div id="author-list"></div>
+  <div id="authors-status" class="status"></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+async function load() {
+  const list = document.getElementById("author-list");
+  const authors = await api("GET", "/authors");
+  const published = await api("GET", "/posts?status=published");
+  if (!authors.length) list.append(element("p", "meta", "No authors yet. Register one from the Register page."));
+  for (const author of authors) {
+    const mine = published.filter((post) => post.author_id === author.id);
+    const item = element("div", "item author-item");
+    item.append(element("b", "", author.name), element("div", "meta", mine.length + " published post(s)"));
+    for (const post of mine) {
+      const link = element("a", "", post.title);
+      link.href = "/post/" + post.id;
+      item.append(element("div", "", ""));
+      item.lastChild.append(link);
+    }
+    list.append(item);
+  }
+}
+
+load().catch((error) => setText("authors-status", "Error: " + error.message));
+</script>
+</body>
+</html>

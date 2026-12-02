@@ -4,16 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Register - Vlog and Article Publisher</title>
-<style>
-  body { font-family: Arial, sans-serif; max-width: 460px; margin: 40px auto; padding: 0 16px; color: #1f2933; }
-  h1 { font-size: 22px; }
-  input { display: block; width: 100%; box-sizing: border-box; margin: 4px 0 10px; padding: 8px; }
-  button { background: #1f4e78; color: #fff; border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
-  .status { color: #52606d; font-size: 14px; min-height: 20px; margin-top: 10px; }
-  a { color: #1f4e78; }
-</style>
+<link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
 <h1>Register as an author</h1>
 <p>Register once to write articles and vlogs. Readers do not need to register.</p>
 <label for="author-name">Name</label>
@@ -24,6 +19,7 @@
 <div id="author-status" class="status"></div>
 <p><a id="continue-link" href="/" hidden>Continue to write a post</a></p>
 <p><a href="/">Back to the home page</a></p>
+</main>
 
 <script>
 async function api(method, path, data) {

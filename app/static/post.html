@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post - Vlog and Article Publisher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Vlog &amp; Article Publisher</a><nav><a href="/">Home</a><a href="/editor">Editor</a><a href="/my-posts">My posts</a><a href="/writers">Authors</a><a href="/subscribe">Subscribe</a><a href="/register">Register</a></nav></div></header>
+<main class="wrap">
+<div class="card">
+  <h1 id="post-title">Loading...</h1>
+  <div id="post-meta" class="meta"></div>
+  <div id="post-content"></div>
+</div>
+<section>
+  <h2>Comments</h2>
+  <div id="comment-list" class="comment-list"></div>
+  <input id="comment-name" placeholder="Your name">
+  <input id="comment-text" placeholder="Write a comment">
+  <button id="comment-btn">Post comment</button>
+  <div id="comment-status" class="status"></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+const postId = Number(location.pathname.split("/").pop());
+
+async function loadComments() {
+  const list = document.getElementById("comment-list");
+  list.replaceChildren();
+  for (const comment of await api("GET", "/posts/" + postId + "/comments")) {
+    list.append(element("div", "", comment.name + ": " + comment.text));
+  }
+}
+
+async function load() {
+  try {
+    const post = await api("GET", "/posts/" + postId);
+    const names = await authorNames();
+    setText("post-title", post.title);
+    document.title = post.title + " - Vlog and Article Publisher";
+    const meta = document.getElementById("post-meta");
+    meta.append("By " + (names[post.author_id] || "unknown") + " | " + post.kind + " | ", badge(post.status));
+    if (post.status !== "published") {
+      setText("comment-status", "This post is not published yet, so it cannot be read or commented on.");
+      document.getElementById("comment-btn").disabled = true;
+      return;
+    }
+    document.getElementById("post-content").append(postContent(post));
+    await loadComments();
+  } catch (error) { setText("post-title", "Post not found"); setText("comment-status", error.message); }
+}
+
+document.getElementById("comment-btn").onclick = async () => {
+  try {
+    await api("POST", "/posts/" + postId + "/comments", {
+      name: document.getElementById("comment-name").value,
+      text: document.getElementById("comment-text").value,
+    });
+    document.getElementById("comment-text").value = "";
+    setText("comment-status", "");
+    await loadComments();
+  } catch (error) { setText("comment-status", "Error: " + error.message); }
+};
+
+load();
+</script>
+</body>
+</html>
