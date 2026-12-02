@@ -100,3 +100,11 @@ def test_missing_post_raises_lookup_error():
     service, repo, _ = make_service(None)
     with pytest.raises(LookupError):
         service.approve(99)
+
+
+def test_reject_reason_is_limited_to_200_characters():
+    service, repo, _ = make_service(make_post("pending"))
+    with pytest.raises(ValueError):
+        service.reject(1, "x" * 201)
+    repo.set_status.assert_not_called()
+    
