@@ -46,6 +46,8 @@ class ReviewService:
     def reject(self, post_id, reason):
         if not reason or not reason.strip():
             raise ValueError("a reason is required to reject a post")
+        if len(reason.strip()) > 200:
+            raise ValueError("the reason must be 200 characters or fewer")
         post = self._pending(post_id)
         reason = reason.strip()
         self.repo.set_status(post_id, "rejected", reason)
