@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - publisher-data:/data
+    restart: unless-stopped
+
+  tests:
+    build: .
+    profiles: ["test"]
+    user: root
+    working_dir: /srv
+    volumes:
+      - ./tests:/srv/tests:ro
+      - ./pytest.ini:/srv/pytest.ini:ro
+      - ./requirements-dev.txt:/srv/requirements-dev.txt:ro
+    command: sh -c "pip install --no-cache-dir -q pytest pytest-cov && pytest --ignore=tests/test_ui_selenium.py --cov=app"
+
+volumes:
+  publisher-data:
