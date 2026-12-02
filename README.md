@@ -72,3 +72,7 @@ network call where a test must be isolated; other tests use an in-memory SQLite 
 ## Process model
 
 Incremental: each module is built and tested as its own increment on its own feature branch.
+
+
+Rejection reasons are limited to 200 characters.
+
