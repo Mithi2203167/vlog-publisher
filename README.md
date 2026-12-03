@@ -1,5 +1,5 @@
-# Vlog & Article Publisher
 
+# Vlog and Article Publisher (CSE 3206 project)
 A small Flask + SQLite backend for publishing vlogs and articles: authors write drafts, an editor reviews
 them, readers comment, and subscribers get an email when something new is published.
 
