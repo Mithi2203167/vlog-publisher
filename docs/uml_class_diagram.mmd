@@ -1,0 +1,139 @@
+classDiagram
+    direction LR
+
+    class FlaskApi {
+        <<create_app>>
+        +routes for authors, posts, review, comments, subscriptions
+    }
+
+    class Author {
+        +int id
+        +str name
+        +str email
+    }
+    class AuthorService {
+        +register(name, email) Author
+        +list() list
+    }
+    class AuthorRepository {
+        +add(name, email) Author
+        +list() list
+    }
+
+    class Post {
+        +int id
+        +str kind
+        +str title
+        +str body
+        +str video_url
+        +int author_id
+        +str status
+        +str reason
+    }
+    class PostFactory {
+        <<Factory>>
+        +create(kind, author_id, title, body, video_url) Post
+    }
+    class PostService {
+        +create_draft(kind, author_id, title, body, video_url) Post
+        +get(post_id) Post
+        +list(status) list
+    }
+    class PostRepository {
+        +add(post) int
+        +get(post_id) Post
+        +list(status) list
+        +set_status(post_id, status, reason)
+        +published_count(author_id) int
+    }
+
+    class ReviewPolicy {
+        <<Strategy interface>>
+        +decide(published_count) str
+    }
+    class ManualReview {
+        +decide(published_count) str
+    }
+    class TrustedAuthorPolicy {
+        -min_published
+        +decide(published_count) str
+    }
+    class ReviewService {
+        +submit(post_id) Post
+        +approve(post_id) Post
+        +reject(post_id, reason) Post
+    }
+
+    class CommentService {
+        +add(post_id, name, text) dict
+        +list(post_id) list
+    }
+    class CommentRepository {
+        +add(post_id, name, text) dict
+        +list_for_post(post_id) list
+    }
+
+    class SubscriptionService {
+        +subscribe(email) str
+        +unsubscribe(email)
+        +list() list
+    }
+    class SubscriberRepository {
+        +add(email)
+        +remove(email) bool
+        +all_emails() list
+    }
+
+    class EventBus {
+        <<Observer subject>>
+        +subscribe(topic, observer)
+        +publish(topic, payload)
+    }
+    class EmailNotificationObserver {
+        <<Observer>>
+        +call(payload)
+    }
+    class Notifier {
+        <<interface>>
+        +send(to, subject, body)
+    }
+    class ConsoleNotifier {
+        +send(to, subject, body)
+    }
+    class SmtpNotifier {
+        +send(to, subject, body)
+    }
+
+    AuthorService --> AuthorRepository
+    AuthorRepository ..> Author : returns
+
+    PostFactory ..> Post : creates
+    PostService --> PostFactory : uses
+    PostService --> PostRepository
+    PostRepository ..> Post : stores
+
+    ReviewPolicy <|.. ManualReview
+    ReviewPolicy <|.. TrustedAuthorPolicy
+    ReviewService o-- ReviewPolicy : decides on submit
+    ReviewService --> PostRepository
+    ReviewService --> EventBus : publishes post.published
+
+    CommentService --> CommentRepository
+    CommentService --> PostRepository : checks post is published
+
+    SubscriptionService --> SubscriberRepository
+
+    EventBus o-- EmailNotificationObserver : notifies
+    EmailNotificationObserver --> SubscriberRepository : reads emails
+    EmailNotificationObserver --> Notifier : sends with
+    Notifier <|.. ConsoleNotifier
+    Notifier <|.. SmtpNotifier
+
+    FlaskApi ..> AuthorService
+    FlaskApi ..> PostService
+    FlaskApi ..> ReviewService
+    FlaskApi ..> CommentService
+    FlaskApi ..> SubscriptionService
+    FlaskApi ..> EventBus : subscribes observer
+
+    note for ReviewService "Status flow: draft to pending (or published for trusted authors), pending to published or rejected."
