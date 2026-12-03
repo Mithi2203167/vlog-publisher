@@ -1,4 +1,4 @@
-# Vlog & Article Publisher
+# Vlog & Article Publisher - RUET CSE 3206
 
 A small Flask + SQLite backend for publishing vlogs and articles: authors write drafts, an editor reviews
 them, readers comment, and subscribers get an email when something new is published.
