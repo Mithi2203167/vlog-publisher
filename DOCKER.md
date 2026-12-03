@@ -24,7 +24,7 @@ docker ps                                 # list running containers
 docker logs <container>                   # see output
 ```
 
-## Why these choices (good for the viva)
+## Why these choices
 - **`COPY requirements.txt` before `COPY app`:** Docker caches each step; dependencies are reinstalled only
   when `requirements.txt` changes, so rebuilds after a code edit are fast.
 - **Volume `publisher-data:/data` and `DATABASE_PATH=/data/publisher.db`:** a container's own files disappear

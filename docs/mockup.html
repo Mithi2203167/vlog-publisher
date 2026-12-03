@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlog and Article Publisher - Mock-up</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; padding: 24px; color: #1f2933; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .note { color: #52606d; font-size: 13px; margin-bottom: 20px; }
+  .screens { display: flex; flex-wrap: wrap; gap: 20px; }
+  .screen { background: #fff; width: 330px; border: 2px solid #9aa5b1; border-radius: 10px; overflow: hidden; }
+  .bar { background: #1f4e78; color: #fff; padding: 10px 14px; font-weight: bold; font-size: 14px; }
+  .body { padding: 14px; font-size: 13px; }
+  .card { border: 1px solid #cbd2d9; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 4px; background: #e4e7eb; }
+  .btn { display: inline-block; background: #1f4e78; color: #fff; padding: 6px 12px; border-radius: 5px; font-size: 12px; margin-top: 4px; }
+  .btn.red { background: #b3261e; } .btn.green { background: #1b7a43; }
+  label { display: block; margin: 8px 0 2px; font-size: 12px; color: #52606d; }
+  .field { border: 1px solid #9aa5b1; border-radius: 4px; padding: 6px 8px; background: #f8fafc; }
+  .area { height: 50px; }
+  .comment { border-top: 1px solid #e4e7eb; padding: 6px 0; }
+</style>
+</head>
+<body>
+<h1>Vlog and Article Publisher - Mock-up</h1>
+<div class="note">Static sketch of three planned screens. Not functional. Names and titles are made up.</div>
+<div class="screens">
+
+  <div class="screen">
+    <div class="bar">Screen 1: Write a post</div>
+    <div class="body">
+      <label>Kind</label><div class="field">article / vlog</div>
+      <label>Title</label><div class="field">Why Git matters</div>
+      <label>Text (article)</label><div class="field area">Version control keeps a history...</div>
+      <label>Video link (vlog)</label><div class="field">https://...</div>
+      <span class="btn">Save draft</span> <span class="btn green">Submit for review</span>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="bar">Screen 2: Editor review</div>
+    <div class="body">
+      <div class="card"><b>Why Git matters</b><span class="tag">article</span><br>by Rafi Ahmed - <i>pending</i><br>
+        <span class="btn green">Approve</span> <span class="btn red">Reject</span></div>
+      <div class="card"><b>Orientation day</b><span class="tag">vlog</span><br>by Nusrat Jahan - <i>pending</i><br>
+        <span class="btn green">Approve</span> <span class="btn red">Reject</span></div>
+      <label>Reject reason (required)</label><div class="field">Too short</div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="bar">Screen 3: Reader page</div>
+    <div class="body">
+      <b>Why Git matters</b><span class="tag">article</span>
+      <p>Version control keeps a history of every change...</p>
+      <b>Comments</b>
+      <div class="comment"><b>Nusrat:</b> Nice post</div>
+      <div class="comment"><b>Tanvir:</b> Please add an example</div>
+      <label>Your name</label><div class="field">Name</div>
+      <label>Comment</label><div class="field">Write here</div>
+      <span class="btn">Post comment</span>
+      <hr>
+      <label>Get an email for new posts</label><div class="field">you@example.com</div>
+      <span class="btn green">Subscribe</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
