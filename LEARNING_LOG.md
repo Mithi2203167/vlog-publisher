@@ -5,7 +5,7 @@ Tools I learned: **GitHub Projects** (compared with Trello) and **Docker** (comp
 > DRAFT: these rows come from what really happened while I worked. Before submitting, read every row, fix any
 > detail that is not exactly right, and fill the time column with the time I really did it.
 
-| Date and time | What I tried | What went wrong (exact error) | How I diagnosed it | What fixed it | Resource used (and was it good?) |
+| Date  | What I tried | What went wrong (exact error) | How I diagnosed it | What fixed it | Resource used (and was it good?) |
 |---|---|---|---|---|---|
 | 2026-11-22 (time: fill) | Opened the project in VS Code and saved settings | `ENOSPC: no space left on device` | The C: drive had no free space | Freed space with Storage settings and Disk Cleanup; kept work on D: | Windows Storage settings: good; AI: told me the cause quickly |
 | 2026-11-22 (time: fill) | Ran `pytest` | `pytest` is not recognized; then `pip install` failed with `Errno 28` (no space) | Python was found but `pytest` was not on the PATH; the pip error also pointed to the full disk | Used `python -m pytest`; created `D:\temp`, set `TEMP` and `TMP` to it, made a virtual environment on D: and ran `pip install --no-cache-dir -r requirements-dev.txt` | AI: fixed it step by step; I verified by running the tests (all passed) |
